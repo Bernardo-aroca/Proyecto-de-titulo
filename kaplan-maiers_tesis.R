@@ -11,9 +11,9 @@ summary(KM)
 
 # Gráfico limpio con IC 95% y línea de mediana
 plot(KM,
-     main = "Curva de Supervivencia de Kaplan-Meier\nPacientes con Melanoma",
+     main = "Curva de Sobrevivencia de Kaplan-Meier\nPacientes con Melanoma",
      xlab = "Tiempo (años)",
-     ylab = "Probabilidad de supervivencia",
+     ylab = "Probabilidad de sobrevivencia",
      col = "black",
      lwd = 2,
      conf.int = TRUE,           # Intervalos de confianza al 95%
@@ -27,12 +27,11 @@ grid(nx = NA, ny = NULL, col = "lightgray", lty = "dotted")
 
 # Leyenda para explicar los elementos
 legend("bottomleft",
-       legend = c("Curva de supervivencia", "IC 95%", "Mediana (0.5)"),
+       legend = c("Curva de sobrevivencia", "IC 95%", "Mediana (0.5)"),
        col = c("black", "gray", "red"),
        lwd = c(2, 2, 1.5),
        lty = c(1, 1, 2),
        bty = "n")
 
 
-KM_sex<-survfit(Surv(t1,d1) ~ sex,conf.type="log-log")
-plot(KM_sex)
+
